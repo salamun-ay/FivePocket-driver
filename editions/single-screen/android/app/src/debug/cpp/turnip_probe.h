@@ -188,7 +188,7 @@ inline void* runIfAsked(const std::string& files){
     void* handle=nullptr;
     try{
         void* vk=adrenotools_open_libvulkan(RTLD_NOW|RTLD_LOCAL,ADRENOTOOLS_DRIVER_CUSTOM,nullptr,hooks.c_str(),driverDir.c_str(),
-            "libvulkan_freedreno.so",nullptr,nullptr);
+            drv,nullptr,nullptr);
         TURNIP_LOG("TURNIP_OPEN result=%s ms=%.1f",vk?"handle":"null",nowMs()-t0);
         if(vk && ::access((files+"/private-trace/diag-turnip-probe").c_str(),F_OK)==0)probe(vk); // the handle is kept (never dlclosed)
         handle=vk;
