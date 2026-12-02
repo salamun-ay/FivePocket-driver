@@ -104,6 +104,7 @@ android {
             assets.srcDir("src/public/assets")
             if (turnipPublic) {   // (see turnipPublic above)
                 jniLibs.srcDir("src/turnip/jniLibs")
+                jniLibs.srcDir("src/custom/jniLibs")
                 assets.srcDir("src/turnip/assets")
             }
         }
