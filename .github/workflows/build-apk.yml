@@ -12,6 +12,14 @@ jobs:
           SDKM=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1)
           yes | $SDKM --licenses > /dev/null || true
           $SDKM "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+      - name: Add Qualcomm v840 driver
+        run: |
+          D=editions/single-screen/android/app/src/custom/jniLibs/arm64-v8a
+          mkdir -p $D /tmp/q
+          curl -fL -o /tmp/q.zip https://github.com/K11MCH1/AdrenoToolsDrivers/releases/download/v840/Qualcomm_840_adpkg.zip
+          unzip -o /tmp/q.zip -d /tmp/q
+          find /tmp/q -name '*.so' -exec cp {} $D/ \;
+          ls -l $D
       - name: Build
         working-directory: editions/single-screen/android
         run: ./gradlew --no-daemon --max-workers=2 :app:assemblePublic -PpublicTestSigned
