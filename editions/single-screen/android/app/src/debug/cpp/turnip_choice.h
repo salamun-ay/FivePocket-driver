@@ -18,7 +18,7 @@ struct Choice {
 // "SM8450", "SM8475" (also with a letter suffix, e.g. "SM8475P"); not "SM84750".
 inline bool adreno730Soc(const char* soc) {
     if (!soc) return false;
-    static const char* const kSocs[] = {"SM8450", "SM8475"};
+    static const char* const kSocs[] = {"SM8450", "SM8475", "SM7475"};
     for (const char* known : kSocs) {
         const std::size_t n = std::strlen(known);
         if (std::strncmp(soc, known, n) == 0 && !(soc[n] >= '0' && soc[n] <= '9')) return true;
