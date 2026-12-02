@@ -24,6 +24,8 @@ jobs:
         run: |
           mkdir -p ~/.android
           cp signing/debug.keystore ~/.android/debug.keystore
+      - name: Apply driver picker patch
+        run: python3 apply_driver_picker.py
       - name: Build
         working-directory: editions/single-screen/android
         run: ./gradlew --no-daemon --max-workers=2 :app:assemblePublic -PpublicTestSigned
