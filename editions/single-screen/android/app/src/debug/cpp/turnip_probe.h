@@ -177,9 +177,10 @@ inline void probe(void* vk){
 inline void* runIfAsked(const std::string& files){
     const double t0=nowMs();
     const std::string hooks=ownLibraryDir();
-    const bool packaged=!hooks.empty() && ::access((hooks+"libvulkan_freedreno.so").c_str(),R_OK)==0;
+        const char* drv=(!hooks.empty() && ::access((hooks+"vulkan.adreno.so").c_str(),R_OK)==0)?"vulkan.adreno.so":"libvulkan_freedreno.so";
+    const bool packaged=!hooks.empty() && ::access((hooks+drv).c_str(),R_OK)==0;
     const std::string driverDir=packaged?hooks:files+"/turnip/"; // must end in '/': adrenotools concatenates dir + name
-    const bool present=::access((driverDir+"libvulkan_freedreno.so").c_str(),R_OK)==0;
+    const bool present=::access((driverDir+drv).c_str(),R_OK)==0;
     TURNIP_LOG("TURNIP_PRE adreno_mapped=%d vulkan_mapped=%d hooks=%s driver=%slibvulkan_freedreno.so driver_present=%d",
         int(mapped("vulkan.adreno.so")),int(mapped("libvulkan.so")),hooks.empty()?"-":hooks.c_str(),driverDir.c_str(),int(present));
     if(hooks.empty() || hooks.find("!/")!=std::string::npos){TURNIP_LOG("TURNIP_OPEN result=no-hook-dir");return nullptr;}
