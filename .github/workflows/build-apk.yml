@@ -8,7 +8,10 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - name: Show signing certificate
-        run: $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs editions/single-screen/android/app/build/outputs/apk/public/*.apk | head -3
+        run: |
+          find editions -name '*.apk'
+          APK=$(find editions -name '*.apk' | head -1)
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs "$APK" | head -3
       - name: Android SDK parts
         run: |
           SDKM=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1)
